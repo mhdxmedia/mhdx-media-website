@@ -31,6 +31,26 @@ languageButtons.forEach(button => button.addEventListener('click', () => {
 }));
 applyLanguage(currentLanguage);
 
+const syncTickers = () => {
+  document.querySelectorAll('.ticker-track').forEach(track => {
+    const groups = track.querySelectorAll('.ticker-group');
+    if (groups.length !== 2) return;
+    const base = track.dataset.base || groups[0].innerHTML;
+    track.dataset.base = base;
+    groups[0].innerHTML = base;
+    const minimumWidth = innerWidth * 1.15;
+    let copies = 1;
+    while (groups[0].getBoundingClientRect().width < minimumWidth && copies < 12) {
+      groups[0].insertAdjacentHTML('beforeend', base);
+      copies += 1;
+    }
+    groups[1].innerHTML = groups[0].innerHTML;
+  });
+};
+
+syncTickers();
+document.fonts?.ready.then(syncTickers);
+
 document.querySelectorAll('.service-card,.project-card,.process-row,.principle').forEach((element, index) => {
   element.style.setProperty('--stagger', `${(index % 4) * 85}ms`);
 });
@@ -67,7 +87,10 @@ const requestScrollUpdate = () => {
   }
 };
 addEventListener('scroll', requestScrollUpdate, { passive: true });
-addEventListener('resize', requestScrollUpdate, { passive: true });
+addEventListener('resize', () => {
+  requestScrollUpdate();
+  syncTickers();
+}, { passive: true });
 updateScroll();
 
 const toggleMenu = force => {
