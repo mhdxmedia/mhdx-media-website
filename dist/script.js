@@ -1,10 +1,12 @@
 const root = document.documentElement;
+const body = document.body;
 const header = document.querySelector('.site-header');
 const progress = document.querySelector('.progress span');
 const menuButton = document.querySelector('.menu-toggle');
 const mobileMenu = document.querySelector('.mobile-menu');
 const languageButtons = document.querySelectorAll('[data-lang-toggle]');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Motion is an explicit part of this brand experience; keep it active consistently.
+const reducedMotion = false;
 
 let currentLanguage = localStorage.getItem('mhdx-language') === 'ar' ? 'ar' : 'en';
 let ticking = false;
@@ -29,16 +31,30 @@ languageButtons.forEach(button => button.addEventListener('click', () => {
 }));
 applyLanguage(currentLanguage);
 
+document.querySelectorAll('.service-card,.project-card,.process-row,.principle').forEach((element, index) => {
+  element.style.setProperty('--stagger', `${(index % 4) * 85}ms`);
+});
+
 const updateScroll = () => {
-  const total = document.documentElement.scrollHeight - innerHeight;
-  progress.style.width = `${total > 0 ? (scrollY / total) * 100 : 0}%`;
+  const total = root.scrollHeight - innerHeight;
+  const percent = total > 0 ? Math.min(100, Math.max(0, scrollY / total * 100)) : 0;
+  progress.style.width = `${percent}%`;
+  root.style.setProperty('--page-progress', percent.toFixed(2));
   header.classList.toggle('scrolled', scrollY > 40);
+
+  document.querySelectorAll('section').forEach(section => {
+    const rect = section.getBoundingClientRect();
+    const travelled = innerHeight - rect.top;
+    const sectionProgress = Math.min(100, Math.max(0, travelled / (rect.height + innerHeight) * 130));
+    section.style.setProperty('--section-progress', `${sectionProgress}%`);
+  });
+
   if (!reducedMotion) {
     document.querySelectorAll('.parallax').forEach(element => {
       const speed = Number(element.dataset.speed || 0);
       const rect = element.getBoundingClientRect();
-      const offset = (rect.top + rect.height / 2 - innerHeight / 2) * speed;
-      element.style.translate = `0 ${offset}px`;
+      const offset = Math.max(-55, Math.min(55, (rect.top + rect.height / 2 - innerHeight / 2) * speed));
+      element.style.translate = `0 ${offset.toFixed(2)}px`;
     });
   }
   ticking = false;
@@ -57,7 +73,7 @@ updateScroll();
 const toggleMenu = force => {
   const open = typeof force === 'boolean' ? force : !mobileMenu.classList.contains('open');
   mobileMenu.classList.toggle('open', open);
-  document.body.classList.toggle('menu-open', open);
+  body.classList.toggle('menu-open', open);
   mobileMenu.setAttribute('aria-hidden', String(!open));
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.setAttribute('aria-label', open ? (currentLanguage === 'en' ? 'Close menu' : 'اقفل القائمة') : (currentLanguage === 'en' ? 'Open menu' : 'افتح القائمة'));
@@ -69,19 +85,15 @@ addEventListener('keydown', event => { if (event.key === 'Escape') toggleMenu(fa
 const reveals = document.querySelectorAll('.reveal');
 if (reducedMotion) {
   reveals.forEach(item => item.classList.add('visible'));
+  body.classList.add('motion-ready');
 } else {
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
+      entry.target.classList.toggle('visible', entry.isIntersecting);
     });
-  }, { threshold: .12, rootMargin: '0px 0px -35px' });
-  reveals.forEach((item, index) => {
-    item.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
-    observer.observe(item);
-  });
+  }, { threshold: .1, rootMargin: '40px 0px -45px' });
+  reveals.forEach(item => observer.observe(item));
+  requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('motion-ready')));
 }
 
 if (!reducedMotion && matchMedia('(pointer:fine)').matches) {
