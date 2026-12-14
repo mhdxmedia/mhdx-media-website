@@ -21,10 +21,12 @@ CREATE INDEX IF NOT EXISTS idx_articles_status_published ON articles(status, pub
 CREATE INDEX IF NOT EXISTS idx_articles_updated ON articles(updated_at DESC);
 
 CREATE TABLE IF NOT EXISTS login_attempts (
-  ip TEXT PRIMARY KEY,
-  attempts INTEGER NOT NULL DEFAULT 0,
-  first_attempt_at INTEGER NOT NULL
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ip TEXT NOT NULL,
+  attempted_at TEXT NOT NULL
 );
+
+CREATE INDEX IF NOT EXISTS idx_login_attempts_ip_time ON login_attempts(ip, attempted_at);
 
 INSERT OR IGNORE INTO articles (id, slug, title_en, title_ar, excerpt_en, excerpt_ar, content_en, content_ar, category, author, cover_url, status, featured, published_at, created_at, updated_at) VALUES
 ('seed-strategy', 'strategy-before-content', 'Strategy Before Content. Every Time.', 'الاستراتيجية قبل المحتوى. كل مرة.', 'Posting more is not a strategy. Knowing why you are posting is.', 'النشر اكتر مش استراتيجية. المهم تعرف ليه بتنشر.', 'Most brands do not have a content problem. They have a clarity problem.\n\nBefore the camera, the calendar, or the campaign, answer three things: who are we talking to, what should they believe, and what should they do next?\n\nWhen those answers are clear, content stops being noise and starts doing a job.', 'معظم البراندات مش عندها مشكلة محتوى. عندها مشكلة وضوح.\n\nقبل الكاميرا والكالندر والكامبين، جاوب على تلات اسئلة: بنكلم مين، عاوزينه يصدق ايه، ويعمل ايه بعد كده؟\n\nلما الاجابات تبقى واضحة، المحتوى بيبطل دوشة ويبدأ يعمل شغله.', 'Strategy', 'MHDX Media', '', 'published', 1, '2026-12-10T09:00:00.000Z', '2026-12-10T09:00:00.000Z', '2026-12-10T09:00:00.000Z'),
