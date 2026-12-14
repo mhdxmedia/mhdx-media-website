@@ -10,6 +10,7 @@ const reducedMotion = false;
 
 let currentLanguage = localStorage.getItem('mhdx-language') === 'ar' ? 'ar' : 'en';
 let ticking = false;
+let latestArticles = [];
 
 const applyLanguage = language => {
   currentLanguage = language;
@@ -24,12 +25,50 @@ const applyLanguage = language => {
   });
   menuButton.setAttribute('aria-label', language === 'en' ? 'Open menu' : 'افتح القائمة');
   localStorage.setItem('mhdx-language', language);
+  if (latestArticles.length) renderLatestArticles();
 };
 
 languageButtons.forEach(button => button.addEventListener('click', () => {
   applyLanguage(currentLanguage === 'en' ? 'ar' : 'en');
 }));
 applyLanguage(currentLanguage);
+
+const fallbackArticles = [
+  { slug: 'strategy-before-content', title_en: 'STRATEGY BEFORE CONTENT', title_ar: 'الاستراتيجية قبل المحتوى', excerpt_en: 'Why posting more is not the same as marketing better.', excerpt_ar: 'ليه النشر اكتر مش معناه ماركتنج احسن.', category: 'STRATEGY', author: 'MHDX MEDIA', published_at: '2026-12-10T09:00:00Z', cover_url: '' },
+  { slug: 'your-brand-does-not-need-another-random-post', title_en: 'YOUR BRAND DOES NOT NEED ANOTHER RANDOM POST', title_ar: 'براندك مش محتاج بوست عشوائي جديد', excerpt_en: 'A clear idea beats a busy content calendar every time.', excerpt_ar: 'الفكرة الواضحة تكسب جدول محتوى مليان كل مرة.', category: 'CONTENT', author: 'MHDX MEDIA', published_at: '2026-12-06T09:00:00Z', cover_url: '' }
+];
+
+function escapeArticleText(value = '') {
+  return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[char]);
+}
+
+function renderLatestArticles() {
+  const grid = document.querySelector('#latest-articles');
+  if (!grid) return;
+  const articles = latestArticles.length ? latestArticles : fallbackArticles;
+  const locale = currentLanguage === 'ar' ? 'ar-EG' : 'en-GB';
+  grid.innerHTML = articles.slice(0, 2).map((article, index) => {
+    const title = currentLanguage === 'ar' ? (article.title_ar || article.title_en) : article.title_en;
+    const excerpt = currentLanguage === 'ar' ? (article.excerpt_ar || article.excerpt_en) : article.excerpt_en;
+    const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(article.published_at));
+    const image = article.cover_url ? `<img src="${escapeArticleText(article.cover_url)}" alt="" loading="lazy">` : `<img src="assets/x-character.png" alt="" loading="lazy">`;
+    return `<a class="journal-card reveal visible" href="/articles/${encodeURIComponent(article.slug)}"><figure>${image}<span>0${index + 1}</span></figure><div><p class="journal-meta">${escapeArticleText(article.category || 'INSIGHTS')} · ${escapeArticleText(date)}</p><h3>${escapeArticleText(title)}</h3><p>${escapeArticleText(excerpt)}</p><strong>${currentLanguage === 'ar' ? 'اقرا المقال' : 'READ ARTICLE'} ↗</strong></div></a>`;
+  }).join('');
+}
+
+async function loadLatestArticles() {
+  try {
+    const response = await fetch('/api/articles?limit=2');
+    if (!response.ok) throw new Error('Articles unavailable');
+    const data = await response.json();
+    latestArticles = Array.isArray(data.articles) ? data.articles : [];
+  } catch {
+    latestArticles = fallbackArticles;
+  }
+  renderLatestArticles();
+}
+
+loadLatestArticles();
 
 const syncTickers = () => {
   document.querySelectorAll('.ticker-track').forEach(track => {

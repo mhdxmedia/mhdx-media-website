@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MHDX Media articles on strategy, content, branding and digital marketing.">
+  <meta name="theme-color" content="#111111">
+  <title>Articles — MHDX Media</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../assets/x-character.png?v=9">
+  <link rel="stylesheet" href="../styles.css?v=9">
+  <link rel="stylesheet" href="articles.css?v=9">
+</head>
+<body class="articles-page">
+  <div class="noise" aria-hidden="true"></div>
+  <header class="articles-header">
+    <a href="/" class="brand" aria-label="MHDX Media home"><img src="../assets/mhdx-logo.png" alt="MHDX Media"></a>
+    <nav><a href="/" data-en="Home" data-ar="الرئيسية">Home</a><a href="/#work" data-en="Work" data-ar="المشاريع">Work</a><a class="active" href="/articles/" data-en="Articles" data-ar="المقالات">Articles</a></nav>
+    <button class="lang-toggle article-lang" type="button" aria-label="Switch to Arabic">AR</button>
+  </header>
+  <main>
+    <section class="articles-hero">
+      <div><p class="eyebrow" data-en="MHDX MEDIA JOURNAL" data-ar="مقالات MHDX MEDIA">MHDX MEDIA JOURNAL</p><h1 data-en="IDEAS WITH<br><span>A POINT.</span>" data-ar="افكار ليها<br><span>نقطة.</span>">IDEAS WITH<br><span>A POINT.</span></h1></div>
+      <img src="../assets/x-character.png" alt="X character reading the room">
+    </section>
+    <section class="articles-library">
+      <div class="library-tools"><div><p class="section-kicker" data-en="THE LATEST" data-ar="احدث المقالات">THE LATEST</p><h2 data-en="NO FILLER. JUST USEFUL THINKING." data-ar="من غير حشو. كلام يفيد.">NO FILLER. JUST USEFUL THINKING.</h2></div><label><span data-en="Search articles" data-ar="دور في المقالات">Search articles</span><input id="article-search" type="search" placeholder="Search..."></label></div>
+      <div class="category-filters" id="category-filters"></div>
+      <div class="article-grid" id="article-grid" aria-live="polite"></div>
+      <p class="article-empty" id="article-empty" hidden data-en="Nothing here. Try another search." data-ar="مفيش نتايج. جرب كلمة تانية.">Nothing here. Try another search.</p>
+    </section>
+  </main>
+  <footer class="articles-footer"><img src="../assets/mhdx-logo.png" alt="MHDX Media"><a href="/" data-en="BACK HOME ↑" data-ar="ارجع للرئيسية ↑">BACK HOME ↑</a><small>© <span id="year"></span> MHDX Media.</small></footer>
+  <script src="articles.js?v=9"></script>
+</body>
+</html>
