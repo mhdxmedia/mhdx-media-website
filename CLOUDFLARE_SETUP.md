@@ -6,7 +6,10 @@
 4. Build output directory: `dist`.
 5. Create a D1 database and bind it to the Pages project as `DB`.
 6. Run `migrations/0001_init.sql` in the D1 Console.
-7. Create an R2 bucket and bind it as `MEDIA`.
+7. Create a free Cloudinary account and add these environment variables to the Pages project:
+   - `CLOUDINARY_CLOUD_NAME`
+   - `CLOUDINARY_API_KEY`
+   - `CLOUDINARY_API_SECRET` (encrypted)
 8. Add encrypted environment variables for both Production and Preview:
    - `ADMIN_USERNAME=mhdxmedia`
    - `ADMIN_PASSWORD=mhdxmedia`
