@@ -6,12 +6,14 @@
 }
 
 .articles-page { min-width: 320px; overflow-x: hidden; background: var(--paper); color: var(--ink); }
-.articles-header { position: relative; z-index: 10; min-height: 88px; padding: 10px clamp(20px, 5vw, 76px); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 35px; background: var(--ink); color: var(--paper); border-bottom: 1px solid #ffffff33; }
+.articles-header { position: relative; z-index: 200; min-height: 92px; padding: 10px clamp(20px, 5vw, 76px); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(18px, 2.5vw, 40px); background: var(--ink); color: var(--paper); border-bottom: 1px solid #ffffff33; }
 .articles-header .brand img { display: block; width: 145px; height: auto; }
-.articles-header nav { display: flex; justify-content: center; gap: 34px; font: 700 .9rem "Oswald"; letter-spacing: 1px; text-transform: uppercase; }
-.articles-header nav a { padding: 8px 0; border-bottom: 3px solid transparent; }
-.articles-header nav a:hover, .articles-header nav .active { border-color: var(--orange); }
+.articles-header .article-desktop-nav { display: flex; justify-content: center; gap: clamp(14px, 1.8vw, 30px); font-size: .82rem; white-space: nowrap; }
+.articles-header .article-desktop-nav a { padding: 8px 0; border-bottom: 3px solid transparent; }
+.articles-header .article-desktop-nav a:hover, .articles-header .article-desktop-nav .active { border-color: var(--orange); }
+.articles-header .header-actions { white-space: nowrap; }
 .article-lang { display: block; }
+.mobile-contact { padding: 13px 18px; border: 3px solid var(--ink); background: var(--paper); color: var(--ink); box-shadow: 6px 6px 0 var(--purple); font-weight: 900; }
 
 .articles-hero { min-height: 560px; padding: clamp(62px, 8vw, 110px) clamp(20px, 7vw, 110px); background: var(--ink); color: var(--paper); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr); align-items: center; gap: clamp(35px, 6vw, 90px); overflow: hidden; }
 .articles-hero-copy { position: relative; z-index: 2; min-width: 0; }
@@ -63,14 +65,17 @@ html[dir="rtl"] .articles-hero h1 { font-size: clamp(3.5rem, 7vw, 7rem); }
 html[dir="rtl"] .article-card time, html[dir="rtl"] .article-card .meta, html[dir="rtl"] .article-card strong { font-family: "Alexandria"; letter-spacing: 0; }
 html[dir="rtl"] .article-card figure span { left: auto; right: 15px; }
 
+@media (max-width: 1180px) {
+  .articles-header .header-cta { display: none; }
+}
 @media (max-width: 1000px) {
   .articles-hero { grid-template-columns: minmax(0, 1fr) minmax(280px, 390px); }
   .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 760px) {
-  .articles-header { min-height: 78px; padding-inline: 16px; grid-template-columns: 1fr auto; }
+@media (max-width: 880px) {
+  .articles-header { min-height: 78px; padding-inline: 16px; grid-template-columns: 1fr auto auto; gap: 10px; }
   .articles-header .brand img { width: 112px; }
-  .articles-header nav { display: none; }
+  .articles-header .article-desktop-nav { display: none; }
   .articles-hero { min-height: auto; padding: 62px 18px 72px; grid-template-columns: 1fr; text-align: center; }
   .articles-hero h1 { font-size: clamp(3.7rem, 17vw, 6.4rem); }
   .articles-hero-art { width: min(78vw, 370px); margin-top: 10px; box-shadow: 10px 10px 0 var(--purple); }

@@ -11,15 +11,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../assets/x-character.png?v=9">
   <link rel="stylesheet" href="../styles.css?v=10">
-  <link rel="stylesheet" href="../article-page.css?v=10">
+  <link rel="stylesheet" href="../article-page.css?v=11">
 </head>
 <body class="articles-page">
   <div class="noise" aria-hidden="true"></div>
   <header class="articles-header">
     <a href="/" class="brand" aria-label="MHDX Media home"><img src="../assets/mhdx-logo.png" alt="MHDX Media"></a>
-    <nav><a href="/" data-en="Home" data-ar="الرئيسية">Home</a><a href="/#work" data-en="Work" data-ar="المشاريع">Work</a><a class="active" href="/articles/" data-en="Articles" data-ar="المقالات">Articles</a></nav>
-    <button class="lang-toggle article-lang" type="button" aria-label="Switch to Arabic">AR</button>
+    <nav class="desktop-nav article-desktop-nav" aria-label="Main navigation"><a href="/" data-en="Home" data-ar="الرئيسية">Home</a><a href="/#about" data-en="About" data-ar="عن MHDX">About</a><a href="/#services" data-en="Services" data-ar="الخدمات">Services</a><a href="/#work" data-en="Work" data-ar="المشاريع">Work</a><a class="active" href="/articles/" data-en="Articles" data-ar="المقالات">Articles</a><a href="/#approach" data-en="Approach" data-ar="طريقتنا">Approach</a><a href="/#contact" data-en="Contact" data-ar="تواصل معنا">Contact</a></nav>
+    <div class="header-actions"><button class="lang-toggle article-lang" type="button" aria-label="Switch to Arabic">AR</button><a class="header-cta" href="https://wa.me/201154590963" target="_blank" rel="noreferrer"><span data-en="Start a project" data-ar="ابدأ مشروعك">Start a project</span><b>↗</b></a></div>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </header>
+  <aside class="mobile-menu" aria-hidden="true"><nav aria-label="Mobile navigation"><a href="/" data-en="Home" data-ar="الرئيسية">Home</a><a href="/#about" data-en="About" data-ar="عن MHDX">About</a><a href="/#services" data-en="Services" data-ar="الخدمات">Services</a><a href="/#work" data-en="Work" data-ar="المشاريع">Work</a><a href="/articles/" data-en="Articles" data-ar="المقالات">Articles</a><a href="/#approach" data-en="Approach" data-ar="طريقتنا">Approach</a><a href="/#contact" data-en="Contact" data-ar="تواصل معنا">Contact</a></nav><a class="mobile-contact" href="https://wa.me/201154590963" target="_blank" rel="noreferrer" data-en="START A PROJECT ↗" data-ar="ابدأ مشروعك ↗">START A PROJECT ↗</a></aside>
   <main>
     <section class="articles-hero">
       <div class="articles-hero-copy"><p class="eyebrow" data-en="MHDX MEDIA JOURNAL" data-ar="مقالات MHDX MEDIA">MHDX MEDIA JOURNAL</p><h1 data-en="IDEAS WITH<br><span>A POINT.</span>" data-ar="افكار ليها<br><span>نقطة.</span>">IDEAS WITH<br><span>A POINT.</span></h1></div>
@@ -36,6 +38,6 @@
     </section>
   </main>
   <footer class="articles-footer"><img src="../assets/mhdx-logo.png" alt="MHDX Media"><a href="/" data-en="BACK HOME ↑" data-ar="ارجع للرئيسية ↑">BACK HOME ↑</a><small>© <span id="year"></span> MHDX Media.</small></footer>
-  <script src="../article-page.js?v=10"></script>
+  <script src="../article-page.js?v=11"></script>
 </body>
 </html>
