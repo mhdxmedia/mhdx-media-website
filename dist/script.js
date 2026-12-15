@@ -51,8 +51,8 @@ function renderLatestArticles() {
     const title = currentLanguage === 'ar' ? (article.title_ar || article.title_en) : article.title_en;
     const excerpt = currentLanguage === 'ar' ? (article.excerpt_ar || article.excerpt_en) : article.excerpt_en;
     const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(article.published_at));
-    const image = article.cover_url ? `<img src="${escapeArticleText(article.cover_url)}" alt="" loading="lazy">` : `<img src="assets/x-character.png" alt="" loading="lazy">`;
-    return `<a class="journal-card reveal visible" href="/articles/${encodeURIComponent(article.slug)}"><figure>${image}<span>0${index + 1}</span></figure><div><p class="journal-meta">${escapeArticleText(article.category || 'INSIGHTS')} · ${escapeArticleText(date)}</p><h3>${escapeArticleText(title)}</h3><p>${escapeArticleText(excerpt)}</p><strong>${currentLanguage === 'ar' ? 'اقرا المقال' : 'READ ARTICLE'} ↗</strong></div></a>`;
+    const media = article.cover_url ? `<figure><img src="${escapeArticleText(article.cover_url)}" alt="" loading="lazy"><span>0${index + 1}</span></figure>` : '';
+    return `<a class="journal-card ${article.cover_url ? 'has-cover' : 'no-cover'} reveal visible" href="/articles/${encodeURIComponent(article.slug)}">${media}<div><p class="journal-meta">${escapeArticleText(article.category || 'INSIGHTS')} · ${escapeArticleText(date)}</p><h3>${escapeArticleText(title)}</h3><p>${escapeArticleText(excerpt)}</p><strong>${currentLanguage === 'ar' ? 'اقرا المقال' : 'READ ARTICLE'} ↗</strong></div></a>`;
   }).join('');
 }
 

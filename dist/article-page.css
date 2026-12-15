@@ -1,0 +1,88 @@
+:root {
+  --purple: #2e1aaa;
+  --orange: #ff5a33;
+  --ink: #111111;
+  --paper: #f6f4ee;
+}
+
+.articles-page { min-width: 320px; overflow-x: hidden; background: var(--paper); color: var(--ink); }
+.articles-header { position: relative; z-index: 10; min-height: 88px; padding: 10px clamp(20px, 5vw, 76px); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 35px; background: var(--ink); color: var(--paper); border-bottom: 1px solid #ffffff33; }
+.articles-header .brand img { display: block; width: 145px; height: auto; }
+.articles-header nav { display: flex; justify-content: center; gap: 34px; font: 700 .9rem "Oswald"; letter-spacing: 1px; text-transform: uppercase; }
+.articles-header nav a { padding: 8px 0; border-bottom: 3px solid transparent; }
+.articles-header nav a:hover, .articles-header nav .active { border-color: var(--orange); }
+.article-lang { display: block; }
+
+.articles-hero { min-height: 560px; padding: clamp(62px, 8vw, 110px) clamp(20px, 7vw, 110px); background: var(--ink); color: var(--paper); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr); align-items: center; gap: clamp(35px, 6vw, 90px); overflow: hidden; }
+.articles-hero-copy { position: relative; z-index: 2; min-width: 0; }
+.articles-hero .eyebrow { color: var(--orange); }
+.articles-hero h1 { font: 700 clamp(4.2rem, 8.2vw, 9rem)/.88 "Oswald"; letter-spacing: -.035em; margin: 16px 0 0; }
+.articles-hero h1 span { color: var(--orange); }
+.articles-hero-art { position: relative; width: min(100%, 500px); aspect-ratio: 1 / 1; justify-self: center; display: grid; place-items: center; border: 3px solid var(--paper); background: radial-gradient(circle at 50% 45%, #4931c9 0 4%, var(--purple) 4% 58%, transparent 59%), var(--orange); box-shadow: 16px 16px 0 var(--purple); transform: rotate(2deg); overflow: hidden; }
+.articles-hero-art::before, .articles-hero-art::after { content: ""; position: absolute; background: var(--paper); z-index: 0; }
+.articles-hero-art::before { width: 115%; height: 22px; transform: rotate(-13deg); }
+.articles-hero-art::after { width: 22px; height: 115%; transform: rotate(13deg); }
+.articles-hero-art img { position: relative; z-index: 1; display: block; width: 88%; height: 88%; object-fit: contain; animation: articleFloat 4.5s ease-in-out infinite; }
+@keyframes articleFloat { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-14px) rotate(1deg); } }
+
+.articles-library { min-height: 560px; padding: clamp(74px, 8vw, 110px) clamp(20px, 6vw, 92px) clamp(90px, 10vw, 140px); background-image: linear-gradient(#1111110d 1px, transparent 1px), linear-gradient(90deg, #1111110d 1px, transparent 1px); background-size: 32px 32px; }
+.library-tools { max-width: 1440px; margin: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 50px; align-items: end; }
+.section-kicker { font: 700 .8rem "Oswald"; letter-spacing: 2px; color: var(--orange); }
+.library-tools h2 { font: 700 clamp(2.4rem, 5vw, 5.3rem)/.95 "Oswald"; max-width: 850px; margin: 10px 0 0; }
+.library-tools label { display: grid; gap: 9px; font-weight: 800; }
+.library-tools input { width: min(360px, 80vw); padding: 16px 18px; border: 3px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); font: inherit; box-shadow: 5px 5px 0 var(--purple); }
+.library-tools input:focus { outline: 3px solid var(--orange); outline-offset: 3px; }
+.category-filters { max-width: 1440px; margin: 55px auto 28px; display: flex; gap: 10px; flex-wrap: wrap; }
+.category-filters button { padding: 10px 15px; border: 2px solid var(--ink); background: var(--paper); font: 700 .8rem "Oswald"; cursor: pointer; }
+.category-filters button.active, .category-filters button:hover { background: var(--orange); }
+.article-grid { max-width: 1440px; margin: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.article-card { min-width: 0; background: var(--paper); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--purple); overflow: hidden; transition: transform .3s, box-shadow .3s; }
+.article-card:hover { transform: translateY(-8px); box-shadow: 11px 15px 0 var(--orange); }
+.article-card figure { height: 260px; margin: 0; background: var(--orange); overflow: hidden; position: relative; }
+.article-card figure img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.article-card.no-cover { position: relative; min-height: 330px; background: var(--paper); }
+.article-card.no-cover::before { content: "MHDX / READ"; display: block; padding: 14px 22px; background: var(--orange); border-bottom: 3px solid var(--ink); font: 700 .8rem "Oswald"; letter-spacing: 1.5px; }
+.article-card.no-cover > div { min-height: 275px; display: flex; flex-direction: column; }
+.article-card.no-cover strong { margin-top: auto; }
+.article-card:hover figure img { transform: scale(1.06); }
+.article-card figure span { position: absolute; left: 15px; top: 15px; background: var(--paper); border: 2px solid; padding: 8px 11px; font: 700 .75rem "Oswald"; }
+.article-card > div { padding: 25px; }
+.article-card time, .article-card .meta { font: 700 .72rem "Oswald"; letter-spacing: 1.2px; color: var(--purple); }
+.article-card h3 { overflow-wrap: anywhere; font: 700 clamp(1.7rem, 2.5vw, 2.5rem)/1.05 "Oswald"; margin: 14px 0; }
+.article-card p { line-height: 1.7; }
+.article-card strong { display: block; margin-top: 22px; font: 700 .82rem "Oswald"; color: var(--purple); }
+.article-empty { text-align: center; font-size: 1.2rem; font-weight: 800; margin: 70px auto; }
+.articles-footer { background: var(--ink); color: var(--paper); padding: 34px clamp(20px, 6vw, 92px); display: grid; grid-template-columns: auto 1fr auto; gap: 25px; align-items: center; }
+.articles-footer img { display: block; width: 120px; height: auto; }
+.articles-footer a { justify-self: center; font-weight: 900; }
+.articles-footer small { justify-self: end; }
+
+html[dir="rtl"] .articles-header, html[dir="rtl"] .articles-hero, html[dir="rtl"] .library-tools { direction: rtl; }
+html[dir="rtl"] .articles-hero h1, html[dir="rtl"] .library-tools h2, html[dir="rtl"] .article-card h3 { font-family: "Alexandria"; line-height: 1.25; letter-spacing: 0; }
+html[dir="rtl"] .articles-hero h1 { font-size: clamp(3.5rem, 7vw, 7rem); }
+html[dir="rtl"] .article-card time, html[dir="rtl"] .article-card .meta, html[dir="rtl"] .article-card strong { font-family: "Alexandria"; letter-spacing: 0; }
+html[dir="rtl"] .article-card figure span { left: auto; right: 15px; }
+
+@media (max-width: 1000px) {
+  .articles-hero { grid-template-columns: minmax(0, 1fr) minmax(280px, 390px); }
+  .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .articles-header { min-height: 78px; padding-inline: 16px; grid-template-columns: 1fr auto; }
+  .articles-header .brand img { width: 112px; }
+  .articles-header nav { display: none; }
+  .articles-hero { min-height: auto; padding: 62px 18px 72px; grid-template-columns: 1fr; text-align: center; }
+  .articles-hero h1 { font-size: clamp(3.7rem, 17vw, 6.4rem); }
+  .articles-hero-art { width: min(78vw, 370px); margin-top: 10px; box-shadow: 10px 10px 0 var(--purple); }
+  .library-tools { grid-template-columns: 1fr; gap: 30px; }
+  .library-tools input { width: 100%; }
+  .articles-library { padding-inline: 18px; }
+  html[dir="rtl"] .articles-hero h1 { font-size: clamp(2.8rem, 12vw, 4.3rem); }
+}
+@media (max-width: 620px) {
+  .article-grid { grid-template-columns: 1fr; }
+  .article-card figure { height: 230px; }
+  .articles-footer { grid-template-columns: 1fr; text-align: center; gap: 20px; }
+  .articles-footer img, .articles-footer a, .articles-footer small { justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) { .articles-hero-art img { animation: none; } .article-card { transition: none; } }
