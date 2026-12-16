@@ -49,3 +49,8 @@ html[dir="rtl"] #about-title span{display:inline-block;white-space:nowrap;color:
 @media(max-width:980px){.journal-head{grid-template-columns:1fr;gap:28px}.journal-grid{grid-template-columns:1fr}.journal-card{min-height:330px}}
 @media(max-width:580px){.journal{padding:78px 18px}.journal-card{grid-template-columns:1fr;min-height:0}.journal-card figure{height:230px}.journal-card>div{padding:25px}.journal-card h3{font-size:2rem}}
 .journal-card.no-cover{grid-template-columns:1fr;position:relative}.journal-card.no-cover:before{content:"MHDX / READ";position:absolute;top:0;left:0;right:0;padding:12px 20px;background:var(--orange);border-bottom:3px solid var(--ink);font:700 .8rem "Oswald";letter-spacing:1.5px}.journal-card.no-cover>div{padding-top:70px}
+
+/* Keep every project cover fully visible instead of cropping it. */
+.project-card figure{aspect-ratio:auto;background:var(--paper)}
+.project-card figure img{width:100%;height:auto;object-fit:contain}
+.project-card:hover figure img{transform:none}
