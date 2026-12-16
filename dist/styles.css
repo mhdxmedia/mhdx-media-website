@@ -85,3 +85,4 @@ html[dir="rtl"] .hero-slogan{border-left:0;border-right:6px solid var(--orange);
 .x-note img{grid-area:1/1;position:relative;order:initial;width:min(280px,78%);margin-top:72px;z-index:1;transform:rotate(-4deg)}
 .x-note p,html[dir="rtl"] .x-note p{grid-area:1/1;position:relative;order:initial;top:auto;left:auto;right:auto;width:min(315px,92%);max-width:none;margin:0;padding:14px 18px;border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink);background:var(--paper);white-space:normal;text-align:center;z-index:3;transform:rotate(-3deg)}
 @media(max-width:580px){.x-note{width:min(100%,340px);min-height:345px}.x-note img{width:min(265px,78vw);margin-top:68px}.x-note p,html[dir="rtl"] .x-note p{width:min(305px,92vw);padding:12px 14px}}
+.x-note p:before{content:"";position:absolute;left:-4px;right:-4px;top:-4px;height:4px;background:var(--ink);z-index:5;pointer-events:none}
