@@ -68,3 +68,9 @@ html[dir="rtl"] .hero-slogan{border-left:0;border-right:6px solid var(--orange);
 .button-email:hover{background:var(--ink)}
 @media(max-width:880px){.hero-seo-title{font-size:clamp(3rem,9vw,5.2rem)}.x-note{margin-top:48px;justify-content:center}.x-note img{margin:0}.x-note p,html[dir="rtl"] .x-note p{left:auto;right:auto;top:auto}}
 @media(max-width:580px){.hero-seo-title{font-size:clamp(2.55rem,12vw,4rem);line-height:1.02;letter-spacing:-1px}.hero-slogan{width:auto;font-size:.98rem;line-height:1.35}.x-note{flex-direction:column;gap:18px}.x-note p,html[dir="rtl"] .x-note p{width:min(290px,88vw);text-align:center}.x-note img{width:min(250px,72vw)}.contact-actions{align-items:stretch}.contact-actions .button{flex:1 1 100%;justify-content:space-between}}
+
+/* Keep the approach character inside its grid column at every width. */
+.x-note{display:grid;width:min(100%,360px);justify-items:center;gap:16px;overflow:visible}
+.x-note p,html[dir="rtl"] .x-note p{position:static;order:1;width:min(285px,100%);max-width:100%;text-align:center;white-space:normal;margin:0;z-index:2}
+.x-note img{position:relative;order:2;width:min(270px,82%);margin:0;z-index:1;transform:rotate(-4deg)}
+@media(max-width:580px){.x-note{width:min(100%,330px);margin-inline:auto}.x-note p,html[dir="rtl"] .x-note p{width:min(285px,92vw)}.x-note img{width:min(255px,76vw)}}

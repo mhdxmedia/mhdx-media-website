@@ -17,8 +17,8 @@ const applyLanguage = language => {
   root.lang = language;
   root.dir = language === 'ar' ? 'rtl' : 'ltr';
   document.title = language === 'ar'
-    ? 'MHDX Media | وكالة تسويق في القاهرة: إعلانات ومحتوى ومواقع'
-    : 'MHDX Media | Marketing Agency in Cairo: Ads, Content & Websites';
+    ? 'MHDX Media | تسويق من القاهرة يحقق نتائج'
+    : 'MHDX Media | Cairo Marketing That Gets Results';
   const description = document.querySelector('meta[name="description"]');
   if (description) {
     description.content = language === 'ar'
