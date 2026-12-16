@@ -16,6 +16,15 @@ const applyLanguage = language => {
   currentLanguage = language;
   root.lang = language;
   root.dir = language === 'ar' ? 'rtl' : 'ltr';
+  document.title = language === 'ar'
+    ? 'MHDX Media | وكالة تسويق في القاهرة: إعلانات ومحتوى ومواقع'
+    : 'MHDX Media | Marketing Agency in Cairo: Ads, Content & Websites';
+  const description = document.querySelector('meta[name="description"]');
+  if (description) {
+    description.content = language === 'ar'
+      ? 'وكالة تسويق في القاهرة لإدارة السوشيال ميديا وإعلانات ميتا والريلز والتصميم ومواقع ووردبريس للعيادات والمطاعم ومحلات الحلويات وبراندات الأثاث وبائعي الكورسات.'
+      : 'Marketing agency in Cairo: social media, Meta ads, reels, design and WordPress websites for clinics, restaurants, sweets shops, furniture brands and course sellers.';
+  }
   document.querySelectorAll('[data-en][data-ar]').forEach(element => {
     element.innerHTML = element.dataset[language];
   });

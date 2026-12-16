@@ -54,3 +54,17 @@ html[dir="rtl"] #about-title span{display:inline-block;white-space:nowrap;color:
 .project-card figure{aspect-ratio:auto;background:var(--paper)}
 .project-card figure img{width:100%;height:auto;object-fit:contain}
 .project-card:hover figure img{transform:none}
+/* SEO hero, contact actions and approach character refinements */
+.hero-seo-title{font-size:clamp(3.2rem,5.6vw,6.5rem);line-height:.98;max-width:980px;margin-bottom:18px;letter-spacing:-2px;text-wrap:balance}
+.hero-slogan{width:max-content;max-width:100%;margin:0 0 28px;padding:8px 14px;border-left:6px solid var(--orange);font:700 clamp(1.05rem,1.65vw,1.55rem)/1.2 "Oswald",sans-serif;letter-spacing:1.5px;color:var(--orange);text-transform:uppercase}
+html[dir="rtl"] .hero-seo-title{font-family:"Alexandria",sans-serif;font-size:clamp(2.8rem,5vw,5.5rem);line-height:1.25;letter-spacing:-1px;text-transform:none}
+html[dir="rtl"] .hero-slogan{border-left:0;border-right:6px solid var(--orange);font-family:"Alexandria",sans-serif;line-height:1.65;letter-spacing:0;text-transform:none}
+.x-note{display:flex;align-items:center;gap:22px;min-width:0}
+.x-note img{order:2;flex:0 0 auto;margin:0}
+.x-note p,html[dir="rtl"] .x-note p{position:static;order:1;width:min(270px,42vw);margin:0;transform:rotate(-4deg)}
+.contact-actions{display:flex;flex-wrap:wrap;gap:14px;margin:24px 0 70px}
+.contact-actions .button{margin:0}
+.button-email{background:var(--purple);color:var(--paper)}
+.button-email:hover{background:var(--ink)}
+@media(max-width:880px){.hero-seo-title{font-size:clamp(3rem,9vw,5.2rem)}.x-note{margin-top:48px;justify-content:center}.x-note img{margin:0}.x-note p,html[dir="rtl"] .x-note p{left:auto;right:auto;top:auto}}
+@media(max-width:580px){.hero-seo-title{font-size:clamp(2.55rem,12vw,4rem);line-height:1.02;letter-spacing:-1px}.hero-slogan{width:auto;font-size:.98rem;line-height:1.35}.x-note{flex-direction:column;gap:18px}.x-note p,html[dir="rtl"] .x-note p{width:min(290px,88vw);text-align:center}.x-note img{width:min(250px,72vw)}.contact-actions{align-items:stretch}.contact-actions .button{flex:1 1 100%;justify-content:space-between}}
